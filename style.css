@@ -1,5 +1,6 @@
 
-/* GENERAL SETTINGS */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -8,174 +9,277 @@
 }
 
 body {
-    background-color: #faf9f6;
-    color: #292929;
-    font-family: Arial, sans-serif;
-    line-height: 1.7;
+    background: #ffffff;
+    color: #444;
+    font-family: 'DM Sans', Arial, sans-serif;
 }
 
-/* NAVIGATION BAR */
-header {
+.header {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 25px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 25px 8%;
-    border-bottom: 1px solid #e8e5df;
-    background-color: #faf9f6;
+    justify-content: space-between;
 }
 
 .logo {
-    font-size: 27px;
-    font-weight: bold;
-    color: #292929;
+    font-size: 30px;
+    font-weight: 700;
     text-decoration: none;
-    letter-spacing: -2px;
+    color: #444;
 }
 
-nav {
-    display: flex;
-    gap: 30px;
+.logo span {
+    color: #f28482;
 }
 
-nav a {
-    text-decoration: none;
-    color: #555;
-    font-size: 13px;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    color: #b18b65;
-}
-
-/* HOMEPAGE */
-.hero {
-    min-height: 620px;
-    padding: 150px 12%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
+.header-label,
+.menu-link,
 .eyebrow {
     font-size: 11px;
-    letter-spacing: 3px;
-    color: #a18465;
-    margin-bottom: 25px;
-}
-
-h1 {
-    font-size: clamp(65px, 10vw, 110px);
-    line-height: 1.05;
-    letter-spacing: -6px;
-    font-weight: 500;
-    margin-bottom: 30px;
-}
-
-.intro {
-    max-width: 500px;
-    color: #777;
-    font-size: 16px;
-}
-
-.explore {
-    margin-top: 40px;
-    color: #292929;
-    font-size: 12px;
     letter-spacing: 2px;
-    text-decoration: none;
+    font-weight: 600;
 }
 
-/* SECTIONS */
-.about,
-.assignments,
-.final-project {
-    padding: 100px 12%;
-    border-top: 1px solid #e8e5df;
-}
-
-h2 {
-    font-size: 42px;
-    font-weight: 500;
-    letter-spacing: -2px;
-    margin-bottom: 25px;
-}
-
-.about p,
-.final-project p {
-    max-width: 600px;
-    color: #777;
-}
-
-/* ASSIGNMENT LIST */
-.assignment-list {
-    margin-top: 40px;
-}
-
-.assignment-list a {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 5px;
-    border-bottom: 1px solid #dedbd5;
-    color: #333;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.assignment-list a:hover {
-    padding-left: 15px;
-    color: #a18465;
-}
-
-.assignment-list span:first-child {
-    color: #a18465;
-}
-
-.note {
-    margin-top: 25px;
-    font-size: 13px;
+.header-label {
     color: #999;
 }
 
-/* FOOTER */
-footer {
-    padding: 40px 12%;
-    border-top: 1px solid #e8e5df;
-    color: #888;
-    font-size: 11px;
-    letter-spacing: 1px;
+.menu-link {
+    text-decoration: none;
+    color: #555;
 }
 
-/* MOBILE DESIGN */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 25px;
+}
+
+.intro {
+    padding: 75px 0 85px;
+}
+
+.eyebrow {
+    color: #e58b87;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(48px, 7vw, 76px);
+    line-height: 1.15;
+    letter-spacing: -3px;
+    font-weight: 600;
+    color: #424242;
+}
+
+h1 span {
+    color: #a5a5a5;
+}
+
+.description {
+    max-width: 620px;
+    margin-top: 25px;
+    line-height: 1.9;
+    font-size: 16px;
+    color: #888;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 35px;
+    font-weight: 500;
+    letter-spacing: -1px;
+}
+
+.section-note {
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding-bottom: 8px;
+}
+
+/* PHANTOM-INSPIRED TILE GRID */
+
+.tile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.tile {
+    min-height: 260px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+    border-radius: 4px;
+    isolation: isolate;
+    transition: transform 0.3s ease;
+}
+
+.tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+}
+
+.tile:hover {
+    transform: translateY(-5px);
+}
+
+.tile:hover::before {
+    opacity: 1;
+}
+
+.tile-one::before {
+    background: linear-gradient(135deg, #e88e86, #d66b7b);
+}
+
+.tile-two::before {
+    background: linear-gradient(135deg, #7ba9c9, #526e9c);
+}
+
+.tile-three::before {
+    background: linear-gradient(135deg, #83b7a4, #478c80);
+}
+
+.tile-four::before {
+    background: linear-gradient(135deg, #b5a0cf, #8373b0);
+}
+
+.tile-five::before {
+    background: linear-gradient(135deg, #e8b77f, #ce8d66);
+}
+
+.tile-six::before {
+    background: linear-gradient(135deg, #718d98, #435c6d);
+}
+
+.tile-content {
+    padding: 35px;
+    position: relative;
+}
+
+.tile-content p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    opacity: 0.85;
+}
+
+.tile-content h3 {
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.4;
+    max-width: 300px;
+}
+
+.tile-content span {
+    display: inline-block;
+    margin-top: 22px;
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+/* ABOUT SECTION */
+
+.about {
+    padding: 110px 0;
+    max-width: 650px;
+}
+
+.about h2 {
+    font-size: 48px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.about > p:last-child {
+    color: #888;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #eee;
+    padding: 35px 25px;
+    display: flex;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: auto;
+    color: #999;
+    font-size: 11px;
+}
+
+footer a {
+    color: #777;
+}
+
+/* MOBILE RESPONSIVE */
+
 @media (max-width: 650px) {
-    header {
-        flex-direction: column;
-        gap: 20px;
+    .header {
+        padding: 25px 20px;
     }
 
-    nav {
-        gap: 12px;
-        flex-wrap: wrap;
-        justify-content: center;
+    .header-label {
+        display: none;
     }
 
-    .hero {
-        padding: 100px 8%;
-        min-height: 500px;
+    .container {
+        padding: 0 20px;
+    }
+
+    .intro {
+        padding: 65px 0;
     }
 
     h1 {
-        letter-spacing: -3px;
+        font-size: 46px;
+        letter-spacing: -2px;
     }
 
-    .about,
-    .assignments,
-    .final-project {
-        padding: 70px 8%;
+    .tile-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
     }
 
-    h2 {
-        font-size: 32px;
+    .tile {
+        min-height: 220px;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-note {
+        margin-top: 12px;
+    }
+
+    .about {
+        padding: 75px 0;
+    }
+
+    .about h2 {
+        font-size: 38px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 12px;
     }
 }
